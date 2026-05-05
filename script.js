@@ -116,7 +116,7 @@ if(submitOrderBtn) {
         // Construct WhatsApp Message
         const message = `Hi Sun Rooted! I would like to order ${grams} grams of ${currentProduct}.`;
         const encodedMessage = encodeURIComponent(message);
-        const whatsappNumber = '6300338664'; // Updated number from HTML
+        const whatsappNumber = '+916300338664';
         
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
         
