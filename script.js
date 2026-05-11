@@ -7,7 +7,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         if (targetId === '#') return;
 
         const targetElement = document.querySelector(targetId);
-        
+
         if (targetElement) {
             targetElement.scrollIntoView({
                 behavior: 'smooth',
@@ -70,7 +70,7 @@ let currentProduct = '';
 // Toast Notification Function
 function showToast(message) {
     const toast = document.getElementById('toast');
-    if(toast) {
+    if (toast) {
         toast.textContent = message;
         toast.classList.add('show');
         setTimeout(() => {
@@ -81,7 +81,7 @@ function showToast(message) {
 
 // Open modal on Order button click
 document.querySelectorAll('.btn-order').forEach(btn => {
-    btn.addEventListener('click', function() {
+    btn.addEventListener('click', function () {
         currentProduct = this.getAttribute('data-product');
         orderModalTitle.textContent = `Order ${currentProduct}`;
         orderGramsInput.value = ''; // Reset input
@@ -90,7 +90,7 @@ document.querySelectorAll('.btn-order').forEach(btn => {
 });
 
 // Close modal
-if(closeOrderModal) {
+if (closeOrderModal) {
     closeOrderModal.addEventListener('click', () => {
         orderModal.style.display = 'none';
     });
@@ -104,25 +104,25 @@ window.addEventListener('click', (e) => {
 });
 
 // Submit Order to WhatsApp
-if(submitOrderBtn) {
+if (submitOrderBtn) {
     submitOrderBtn.addEventListener('click', () => {
         const grams = orderGramsInput.value;
-        
-        if(!grams || grams <= 0) {
+
+        if (!grams || grams <= 0) {
             showToast('Please enter a valid quantity in grams.');
             return;
         }
-        
+
         // Construct WhatsApp Message
         const message = `Hi Sun Rooted! I would like to order ${grams} grams of ${currentProduct}.`;
         const encodedMessage = encodeURIComponent(message);
-        const whatsappNumber = '+916300338664';
-        
+        const whatsappNumber = '+916300338664'; // Updated number from HTML
+
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-        
+
         // Open WhatsApp in a new tab
         window.open(whatsappUrl, '_blank');
-        
+
         // Close the modal
         orderModal.style.display = 'none';
     });
